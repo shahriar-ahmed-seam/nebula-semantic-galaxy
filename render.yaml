@@ -1,0 +1,17 @@
+# Render blueprint for the Nebula FastAPI backend.
+# The embedding model needs real RAM — use at least a Standard instance.
+services:
+  - type: web
+    name: nebula-backend
+    runtime: python
+    rootDir: backend
+    plan: standard
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: NEBULA_LLM_PROVIDER
+        value: gemini
+      - key: NEBULA_GEMINI_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11"
